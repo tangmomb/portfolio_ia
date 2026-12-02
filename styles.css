@@ -392,6 +392,103 @@ h2 {
   margin-top: 0.5rem;
 }
 
+/* Encart vidéo principal, au-dessus de la mosaïque */
+.video {
+  flex: none;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: oklch(1 0 0 / 3%);
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video.is-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-style: dashed;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Carte qui encadre la vidéo, mise en forme comme « En bref », en blanc */
+.video-card {
+  flex: none;
+  padding: 0.75rem;
+  border: 1px solid oklch(1 0 0 / 60%);
+  border-radius: calc(var(--radius) + 0.25rem);
+  background:
+    radial-gradient(120% 90% at 0% 0%, oklch(1 0 0 / 26%), transparent 70%),
+    oklch(1 0 0 / 12%);
+  box-shadow: 0 12px 32px -16px oklch(0 0 0 / 70%);
+}
+
+.video-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.625rem;
+  padding: 0 0.125rem;
+}
+
+.video-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.video-card-title svg {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  padding: 0.3rem;
+  border-radius: 50%;
+  background: var(--foreground);
+  fill: var(--background);
+}
+
+.video-card .video {
+  border-color: oklch(1 0 0 / 25%);
+}
+
+.video-card + .mosaic {
+  margin-top: 1rem;
+}
+
+/* Mosaïque de petites vignettes, toutes de même taille */
+.mosaic-small {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.mosaic-small .mosaic-item:first-child {
+  grid-column: auto;
+  grid-row: auto;
+}
+
+.mosaic-small .mosaic-item:first-child .tile {
+  flex: none;
+  aspect-ratio: 16 / 10;
+}
+
+.mosaic-small .mosaic-item figcaption {
+  font-size: 0.75rem;
+}
+
 .tile {
   display: block;
   position: relative;
