@@ -535,36 +535,6 @@ h2 {
   min-height: 0;
 }
 
-#sql-rapport .project-media {
-  height: auto;
-  min-height: 0;
-}
-
-#sql-rapport .mosaic {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  max-height: none;
-  padding-right: 0;
-}
-
-#sql-rapport .mosaic-item:not(.report-pdf-preview) {
-  grid-column: 1 / -1;
-  grid-row: auto;
-}
-
-#sql-rapport .mosaic-item .tile {
-  flex: none;
-  aspect-ratio: 1265 / 943;
-}
-
-#sql-rapport .report-form-preview .tile {
-  aspect-ratio: 1265 / 800;
-}
-
-#sql-rapport .report-pdf-preview .tile {
-  aspect-ratio: 1061 / 1500;
-}
-
 a.tile {
   cursor: zoom-in;
 }
@@ -583,7 +553,8 @@ a.tile:hover {
 }
 
 #agents .tile img,
-#sav .tile img {
+#sav .tile img,
+#sql-rapport .tile img {
   object-position: top left;
 }
 
