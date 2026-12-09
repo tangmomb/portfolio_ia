@@ -1877,16 +1877,16 @@
               <p class="eyebrow">Projet 05 · Agents LLM, SQL</p>
               <h2>Un agent SQL qui génère des rapports PDF</h2>
               <p class="lead">
-                À partir d'une question sur les commandes Olist, l'agent
-                interroge SQLite et produit
+                À partir d’une question en langage naturel, l’agent analyse les
+                vidéos YouTube de l’IONIS-STM dans PostgreSQL et produit
                 <span class="highlight"
-                  >un rapport PDF avec une synthèse, des tableaux et des graphiques</span
-                >
-                selon les résultats.
+                  >un rapport PDF avec une synthèse, des tableaux et, selon la
+                  question, des graphiques</span
+                >.
               </p>
 
               <div class="results">
-                <p class="results-title">Évaluation de Mistral Small 4 sur Olist</p>
+                <p class="results-title">Benchmark Olist sur SQLite · Mistral Small 4</p>
                 <dl class="results-list">
                   <div>
                     <dt>Résultats SQL exacts</dt>
@@ -1905,30 +1905,38 @@
 
               <ul class="details">
                 <li>
-                  <strong>Requêtes encadrées.</strong> Mistral choisit les appels
-                  d'outils. Python valide chaque requête avec SQLGlot avant
-                  de l'exécuter sur SQLite en lecture seule.
+                  <strong>Analyse en lecture seule.</strong> L’agent choisit les
+                  requêtes SQL. Python exécute les requêtes autorisées, puis
+                  insère les chiffres issus des résultats dans le rapport.
                 </li>
                 <li>
-                  <strong>Chiffres vérifiables.</strong> Le rapport résout les
-                  références à des cellules SQL et signale les nombres du texte
-                  qu'il ne retrouve pas dans les résultats.
+                  <strong>Double relecture en option.</strong> Un juge vérifie
+                  les chiffres de la synthèse à partir des résultats SQL.
+                  Un second examine les pages du PDF et peut demander une correction.
                 </li>
                 <li>
-                  <strong>Exécution inspectable.</strong> Le Studio rejoue la
-                  démonstration Olist et lit les traces importées dans le
-                  navigateur. Chaque étape permet d'examiner les messages,
-                  les appels d'outils et leurs résultats.
+                  <strong>Studio public.</strong> La démo Olist permet de suivre
+                  les requêtes, les réponses des modèles et les verdicts de
+                  relecture. Le Studio peut aussi ouvrir une trace importée.
+                  La génération à la demande se lance depuis le Studio local.
+                </li>
+                <li>
+                  <strong>Déploiement continu.</strong> Chaque push sur
+                  <code>master</code> déclenche la mise à jour du Studio public
+                  et de l’image Docker de l’agent privé sur Contabo.
                 </li>
               </ul>
 
               <ul class="tags" aria-label="Technologies">
                 <li>Python</li>
+                <li>OpenAI</li>
                 <li>Mistral</li>
+                <li>PostgreSQL</li>
                 <li>SQLite</li>
                 <li>SQLGlot</li>
                 <li>Matplotlib</li>
-                <li>WeasyPrint</li>
+                <li>ReportLab</li>
+                <li>Docker</li>
               </ul>
 
               <div class="actions">
@@ -1937,7 +1945,14 @@
                   href="https://agent-sql-rapport.tanguym.fr/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Explorer le Studio</a
+                  >Explorer la démo</a
+                >
+                <a
+                  class="button"
+                  href="https://github.com/tangmomb/agent_sql_rapport#demander-un-rapport-dans-le-studio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Générer un PDF en local</a
                 >
                 <a
                   class="button"
@@ -1958,12 +1973,12 @@
                       width="1265"
                       height="943"
                       loading="lazy"
-                      alt="Studio Olist : chronologie, carte du pipeline et aperçu du résultat SQLite comparant les livraisons à l'heure et en retard."
+                      alt="Studio de l’agent SQL avec la chronologie de la démo Olist, la carte du pipeline et le panneau d’inspection."
                     />
                   </a>
                   <figcaption>
-                    Démonstration Olist sur les délais de livraison et les avis
-                    clients en 2017.
+                    Démo Olist sur les délais de livraison et les avis clients
+                    en 2017, avec les étapes de relecture des données et du PDF.
                   </figcaption>
                 </figure>
               </div>
