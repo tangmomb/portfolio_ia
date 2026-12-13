@@ -64,15 +64,34 @@
       node("text", { class: "quality-axis", x: last.cx, y: H - 6, "text-anchor": "middle" }, svg)
         .textContent = shortDate(last.at);
     }
-    if (coords.length > 1) {
-      node("path", {
-        class: "quality-line",
-        d: coords.map((point, index) => `${index ? "L" : "M"}${point.cx},${point.cy}`).join(" "),
-      }, svg);
+    // Une ligne par série (canari, trafic de la veille…), chacune avec sa dernière valeur.
+    const series = new Map();
+    coords.forEach((point) => {
+      const key = point.series || "main";
+      if (!series.has(key)) series.set(key, []);
+      series.get(key).push(point);
+    });
+    const labels = [];
+    series.forEach((items, key) => {
+      const suffix = key === "main" ? "" : ` quality-${key}`;
+      if (items.length > 1) {
+        node("path", {
+          class: `quality-line${suffix}`,
+          d: items.map((point, index) => `${index ? "L" : "M"}${point.cx},${point.cy}`).join(" "),
+        }, svg);
+      }
+      items.forEach((point) => node("circle", { class: `quality-dot${suffix}`, cx: point.cx, cy: point.cy, r: 4 }, svg));
+      const end = items[items.length - 1];
+      labels.push({ end, suffix, y: end.cy + 4 });
+    });
+    // Deux dernières valeurs trop proches : on écarte leurs étiquettes.
+    labels.sort((p, q) => p.y - q.y);
+    for (let index = 1; index < labels.length; index += 1) {
+      labels[index].y = Math.max(labels[index].y, labels[index - 1].y + 13);
     }
-    coords.forEach((point) => node("circle", { class: "quality-dot", cx: point.cx, cy: point.cy, r: 4 }, svg));
-    node("text", { class: "quality-value", x: last.cx + 9, y: last.cy + 4 }, svg).textContent =
-      percent.format(last.value);
+    labels.forEach(({ end, suffix, y }) => {
+      node("text", { class: `quality-value${suffix}`, x: last.cx + 9, y }, svg).textContent = percent.format(end.value);
+    });
 
     const hide = () => { tooltip.hidden = true; };
     coords.forEach((point) => {
@@ -98,8 +117,8 @@
   }
 
   const charts = {
-    recall: { element: block.querySelector('[data-metric="recall"]'), scale: { min: 0.6, step: 0.1, threshold: 0.8 } },
-    faithfulness: { element: block.querySelector('[data-metric="faithfulness"]'), scale: { min: 0, step: 0.25, threshold: 0.8 } },
+    recall: { element: block.querySelector('[data-metric="recall"]'), scale: { min: 0.7, step: 0.1, threshold: 0.8 } },
+    faithfulness: { element: block.querySelector('[data-metric="faithfulness"]'), scale: { min: 0.7, step: 0.1, threshold: 0.8 } },
   };
   let series = { recall: [], faithfulness: [] };
   let emptyText = "Chargement…";
@@ -116,28 +135,55 @@
       charts.recall.scale.threshold = thresholds.recall ?? 0.8;
       charts.faithfulness.scale.threshold = thresholds.faithfulness ?? 0.8;
       series = {
-        recall: (history.recall || []).map((point) => ({
-          at: point.at,
-          value: point.video_recall,
-          details: [
-            point.kind === "recall_gate" ? "Avant un déploiement" : "Mesure en prod (1er et 15 du mois)",
-            ...(point.commit ? [`commit ${point.commit}`] : []),
-          ],
-        })),
-        faithfulness: (history.faithfulness || []).map((point) => ({
-          at: point.at,
-          value: point.canary_faithfulness,
-          details: ["10 questions de référence"],
-        })),
+        // Recall : contrôles avant déploiement et canari du samedi, dans l'ordre des dates.
+        recall: [
+          ...(history.recall || []).map((point) => ({
+            at: point.at,
+            value: point.video_recall,
+            details: [
+              point.kind === "recall_gate" ? "Avant un déploiement" : "Mesure en prod",
+              ...(point.commit ? [`commit ${point.commit}`] : []),
+            ],
+          })),
+          ...(history.faithfulness || [])
+            .filter((point) => point.canary_video_recall != null)
+            .map((point) => ({
+              at: point.at,
+              value: point.canary_video_recall,
+              details: ["Canari du samedi, en prod"],
+            })),
+        ].sort((a, b) => new Date(a.at) - new Date(b.at)),
+        // Fidélité : canari du samedi et trafic public de la veille, noté chaque matin.
+        faithfulness: [
+          ...(history.faithfulness || [])
+            .filter((point) => Number.isFinite(point.canary_faithfulness))
+            .map((point) => ({
+              at: point.at,
+              value: point.canary_faithfulness,
+              details: ["Canari", ...(point.canary_asked ? [`${point.canary_asked} questions de référence`] : [])],
+            })),
+          ...(history.traffic_faithfulness || [])
+            .filter((point) => Number.isFinite(point.traffic_faithfulness))
+            .map((point) => ({
+              at: point.at,
+              value: point.traffic_faithfulness,
+              series: "traffic",
+              details: [
+                "Trafic de la veille",
+                ...(point.traffic_judged != null ? [`${point.traffic_judged} réponses notées`] : []),
+              ],
+            })),
+        ].sort((a, b) => new Date(a.at) - new Date(b.at)),
       };
       emptyText = "Pas encore de mesure";
       drawAll();
-      // La pastille « Recall vidéos » suit la dernière mesure ; sans données, le HTML garde sa valeur.
+      // Le résumé et la pastille « Recall vidéos » suivent la dernière mesure ; sans données, le HTML garde sa valeur.
       const latest = series.recall[series.recall.length - 1];
-      const pill = document.querySelector("[data-latest-recall]");
-      if (latest && pill) {
-        pill.textContent = percent.format(latest.value);
-        pill.title = `Dernière mesure : ${longDate(latest.at)}`;
+      if (latest) {
+        document.querySelectorAll("[data-latest-recall]").forEach((element) => {
+          element.textContent = percent.format(latest.value);
+          element.title = `Dernière mesure : ${longDate(latest.at)}`;
+        });
       }
     })
     .catch(() => {

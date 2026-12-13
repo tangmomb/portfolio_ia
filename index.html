@@ -38,11 +38,6 @@
           <p class="lead hero-lead">
             Je conçois, évalue et déploie des systèmes ML et LLM.
           </p>
-          <ul class="hero-proof" aria-label="Compétences clés">
-            <li>Python &amp; SQL</li>
-            <li>Systèmes LLM</li>
-            <li>Déploiement &amp; MLOps</li>
-          </ul>
           <div class="hero-links">
             <nav class="summary" aria-label="Projets">
               <a href="#agents"
@@ -207,8 +202,15 @@
                 <small>(sous-titres, logo, mots clés, chapitres...)</small>
               </p>
 
+              <ul class="stack" aria-label="Technologies">
+                <li><span class="stack-emoji" aria-hidden="true">🚅</span>LiteLLM</li>
+                <li><img src="assets/logos/openai.svg" alt="" />CLIP</li>
+                <li><img src="assets/logos/meta.svg" alt="" />DINOv2</li>
+                <li><img src="assets/logos/mistral.svg" alt="" />Mistral</li>
+                <li><img src="assets/logos/modal.svg" alt="" />Modal</li>
+              </ul>
+
               <aside class="case-study" aria-label="Projet en bref">
-                <p class="case-study-title">En bref</p>
                 <dl>
                   <div>
                     <dt>Intention</dt>
@@ -220,14 +222,14 @@
                     <dt>Approche</dt>
                     <dd>
                       Agents, annotation par modèles de vision et évaluation sur
-                      des chaînes inédites.
+                      des vidéos inédites.
                     </dd>
                   </div>
                   <div>
                     <dt>Résultat</dt>
                     <dd>
-                      94,7 % de précision et 98,8 % de rappel sur des chaînes
-                      jamais vues.
+                      94,7 % de précision [92,0 – 96,8] et 98,8 % de rappel
+                      [97,9 – 99,5] sur 148 vidéos de test jamais vues.
                     </dd>
                   </div>
                 </dl>
@@ -248,7 +250,7 @@
                   <li>
                     <strong>CI/CD.</strong> À chaque push, GitHub Actions lance
                     ruff et 85 tests pytest, sans GPU ni appel d'API : étanchéité
-                    des splits par chaîne, seuil de précision, choix du modèle
+                    des splits par vidéo, seuil de précision, choix du modèle
                     de production, budget des agents. Le déploiement ne part que
                     si la CI réussit : fonctions Modal modifiées, puis VPS.
                   </li>
@@ -292,25 +294,29 @@
 
               <div class="results">
                 <p class="results-title">
-                  Statistiques actuelles sur 150 vidéos de test
+                  Statistiques actuelles sur 148 vidéos de test
                 </p>
                 <dl class="results-list">
                   <div>
                     <dt>Précision</dt>
-                    <dd>94,7 %</dd>
+                    <dd>94,7 % <span class="ci">[92,0 – 96,8]</span></dd>
                   </div>
                   <div>
                     <dt>Rappel</dt>
-                    <dd>98,8 %</dd>
+                    <dd>98,8 % <span class="ci">[97,9 – 99,5]</span></dd>
                   </div>
                   <div>
                     <dt>Test</dt>
-                    <dd>chaînes jamais vues</dd>
+                    <dd>vidéos jamais vues</dd>
                   </div>
                   <div>
                     <dd>Validation croisée</dd>
                   </div>
                 </dl>
+                <p class="note">
+                  Intervalles de confiance à 95 %, par bootstrap sur les vidéos
+                  (10 000 tirages) : les images d'une même vidéo ne sont pas indépendantes.
+                </p>
               </div>
 
               <ul class="details">
@@ -320,16 +326,16 @@
                   délègue à un
                   <span class="agent agent-dataset-builder"
                     >Dataset Builder</span
-                  >, un
+                  >
+                  et à un
                   <span class="agent agent-model-researcher"
                     >Model Researcher</span
-                  >
-                  et un <span class="agent agent-evaluator">Evaluator</span>,
-                  puis décide du cycle suivant à partir de leurs rapports.
+                  >, lance lui-même le test final, puis décide du cycle suivant
+                  à partir de leurs rapports.
                 </li>
                 <li>
-                  <strong>Annotation.</strong> Des vidéos YouTube sont annotées
-                  image par image par 3 LLM de vision, en API batch. Une image
+                  <strong>Annotation.</strong> Des vidéos YouTube, une par chaîne,
+                  sont annotées image par image par 3 LLM de vision, en API batch. Une image
                   n'est gardée que si les trois sont unanimes.
                 </li>
                 <li>
@@ -340,16 +346,8 @@
                 <li>
                   <strong>Banc d'essai.</strong> Un banc compare les LLM qui
                   pilotent les agents, sur un instantané figé du dataset et des
-                  chaînes cachées aux agents.
+                  vidéos cachées aux agents.
                 </li>
-              </ul>
-
-              <ul class="tags" aria-label="Technologies">
-                <li>Python</li>
-                <li>LiteLLM</li>
-                <li>CLIP</li>
-                <li>DINOv2</li>
-                <li>API batch</li>
               </ul>
 
               <div class="actions">
@@ -359,6 +357,13 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   >Voir le panneau de contrôle</a
+                >
+                <a
+                  class="button"
+                  href="https://agent-video-edit-detection.tanguym.fr/modele/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Tester le modèle</a
                 >
                 <a
                   class="button"
@@ -544,8 +549,19 @@
                 statistiques des vidéos de la chaîne.
               </p>
 
+              <ul class="stack" aria-label="Technologies">
+                <li><img src="assets/logos/langgraph.svg" alt="" />LangGraph</li>
+                <li><img src="assets/logos/mistral.svg" alt="" />Mistral</li>
+                <li><img src="assets/logos/cohere.svg" alt="" />Cohere</li>
+                <li><img src="assets/logos/openai.svg" alt="" />Embeddings</li>
+                <li><img src="assets/logos/phoenix.svg" alt="" />Phoenix</li>
+                <li><img src="assets/logos/grafana.svg" alt="" />Grafana</li>
+                <li><img src="assets/logos/docker.svg" alt="" />Docker</li>
+                <li><img src="assets/logos/modal.svg" alt="" />Modal</li>
+                <li><img src="assets/logos/postgresql.svg" alt="" />PostgreSQL · pgvector</li>
+              </ul>
+
               <aside class="case-study" aria-label="Projet en bref">
-                <p class="case-study-title">En bref</p>
                 <dl>
                   <div>
                     <dt>Intention</dt>
@@ -562,7 +578,12 @@
                   </div>
                   <div>
                     <dt>Résultat</dt>
-                    <dd>88 % de recall vidéo pour 0,0063 $ par question.</dd>
+                    <dd>
+                      Sur 75 questions de référence, la recherche retrouve
+                      <span data-latest-recall>89,3 %</span> des vidéos qui
+                      contiennent la réponse, pour moins d'un centime par
+                      question.
+                    </dd>
                   </div>
                 </dl>
               </aside>
@@ -601,16 +622,17 @@
                       >page de statut publique</a
                     >. Ressources du serveur suivies par Beszel, traces des
                     requêtes dans Phoenix. Panne, saturation ou échec d'une
-                    mise à jour ou d'une sauvegarde : alerte Telegram.
+                    mise à jour ou d'une sauvegarde : alerte par e-mail.
                   </li>
                   <li>
                     <strong>Qualité en production.</strong> Chaque matin, un
                     LLM juge, distinct du modèle qui répond, note la fidélité
-                    aux sources et la pertinence des réponses de la veille et de
-                    10 questions de référence ; les notes sont attachées aux
-                    traces Phoenix. Un rapport (latence, coût face au budget,
-                    votes, notes) part sur Telegram, et le rappel est remesuré
-                    en production deux fois par mois.
+                    aux sources et la pertinence des réponses de la veille ; les
+                    notes sont attachées aux traces Phoenix. Chaque samedi, un
+                    canari repasse tout le jeu de référence : 84 questions pour la
+                    fidélité et la pertinence, dont les 75 qui attendent des
+                    vidéos précises pour le rappel. Un rapport (latence,
+                    coût face au budget, votes, notes) part par e-mail.
                   </li>
                   <li>
                     <strong>Robustesse.</strong> Limites par IP et budget
@@ -645,14 +667,15 @@
                 </h3>
                 <ul class="decisions-list">
                   <li>
-                    <strong>Routage par intention.</strong> Le système choisit
-                    entre recherche documentaire et Text-to-SQL selon la
-                    question, au lieu de forcer toutes les demandes dans un RAG.
+                    <strong>Préparation adaptée au type de vidéo.</strong>
+                    Interviews, motion design et vidéos longues ne suivent pas
+                    la même préparation : correction par les sous-titres,
+                    chunks résumés pour les vidéos longues.
                   </li>
                   <li>
-                    <strong>Recherche hybride évaluée.</strong> Le couple
-                    full-text et vectoriel est fusionné puis reranké, avec ses
-                    paramètres retenus sur un jeu de questions de référence.
+                    <strong>Des LLM comparés à chaque étape.</strong> Plusieurs
+                    modèles testés sur la vitesse, la qualité et le coût, pour
+                    chacun des cinq rôles du pipeline de réponse.
                   </li>
                 </ul>
               </aside>
@@ -662,7 +685,7 @@
                 <dl class="results-list">
                   <div>
                     <dt>Recall vidéos</dt>
-                    <dd data-latest-recall>86,7 %</dd>
+                    <dd data-latest-recall>89,3 %</dd>
                   </div>
                   <div>
                     <dt>Coût moyen</dt>
@@ -711,10 +734,6 @@
                   <figure class="quality-chart" data-metric="recall">
                     <figcaption>
                       Recall vidéo du golden dataset
-                      <span class="quality-legend"
-                        ><span class="quality-key quality-key-threshold"></span
-                        >seuil 80 %</span
-                      >
                     </figcaption>
                     <div class="quality-plot">
                       <svg role="img" aria-label="Courbe du recall vidéo du golden dataset"></svg>
@@ -725,8 +744,9 @@
                     <figcaption>
                       Fidélité des réponses, notée par un LLM juge
                       <span class="quality-legend"
-                        ><span class="quality-key quality-key-threshold"></span
-                        >seuil 80 %</span
+                        ><span class="quality-key-line"></span>canari
+                        <span class="quality-key-line quality-traffic"></span
+                        >trafic de la veille</span
                       >
                     </figcaption>
                     <div class="quality-plot">
@@ -736,7 +756,8 @@
                   </figure>
                 </div>
                 <p class="quality-note">
-                  Données en direct, mises à jour chaque matin.
+                  Données en direct : trafic noté chaque matin, canari chaque samedi
+                  et contrôle avant chaque déploiement.
                   <a
                     class="details-link"
                     href="https://ionis.tanguym.fr/faq#maintenance"
@@ -794,17 +815,6 @@
                 </li>
               </ul>
 
-              <ul class="tags" aria-label="Technologies">
-                <li>LangGraph</li>
-                <li>PostgreSQL</li>
-                <li>pgvector</li>
-                <li>Cohere</li>
-                <li>Mistral</li>
-                <li>WhisperX</li>
-                <li>Phoenix</li>
-                <li>Docker</li>
-              </ul>
-
               <div class="actions">
                 <a
                   class="button button-accent"
@@ -853,19 +863,54 @@
               </section>
               <div class="mosaic mosaic-small">
                 <figure class="mosaic-item">
-                  <a
-                    class="tile"
-                    href="assets/rag/screenshot_pipeline_reponse.webp"
-                  >
+                  <a class="tile" href="assets/rag/langsmith_studio_graph.webp">
                     <img
-                      src="assets/rag/thumbs/screenshot_pipeline_reponse.webp"
-                      width="800"
-                      height="593"
+                      src="assets/rag/thumbs/langsmith_studio_graph.webp"
+                      width="480"
+                      height="354"
                       loading="lazy"
-                      alt="Graphe complet du pipeline de réponse RAG, avec le parcours de la question éclairé"
+                      alt="Graphe LangGraph du pipeline de réponse dans LangSmith Studio, avec le sous-graphe de recherche déplié"
                     />
                   </a>
-                  <figcaption>De la question à la réponse.</figcaption>
+                  <figcaption>
+                    Le graphe LangGraph complet dans LangSmith Studio.
+                  </figcaption>
+                </figure>
+                <figure class="mosaic-item">
+                  <a class="tile" href="assets/rag/grafana_trafic.webp">
+                    <img
+                      src="assets/rag/thumbs/grafana_trafic.webp"
+                      width="480"
+                      height="270"
+                      loading="lazy"
+                      alt="Tableau de bord Grafana du RAG : questions répondues, abstentions, échecs, prix moyen et latences"
+                    />
+                  </a>
+                  <figcaption>Grafana : trafic, coût et latence du RAG.</figcaption>
+                </figure>
+                <figure class="mosaic-item">
+                  <a class="tile" href="assets/rag/grafana_batchs.webp">
+                    <img
+                      src="assets/rag/thumbs/grafana_batchs.webp"
+                      width="480"
+                      height="270"
+                      loading="lazy"
+                      alt="Tableau de bord Grafana des batchs LLM du trafic simulé : questions envoyées et reçues, horaires et prix"
+                    />
+                  </a>
+                  <figcaption>Grafana : suivi des batchs LLM du trafic simulé.</figcaption>
+                </figure>
+                <figure class="mosaic-item">
+                  <a class="tile" href="assets/rag/modal_apps.webp">
+                    <img
+                      src="assets/rag/thumbs/modal_apps.webp"
+                      width="480"
+                      height="270"
+                      loading="lazy"
+                      alt="Applications déployées sur Modal, dont rag-ionis-gpu avec ses fonctions sur GPU L4 ou A10G"
+                    />
+                  </a>
+                  <figcaption>Modal : les traitements GPU des vidéos, à la demande.</figcaption>
                 </figure>
                 <figure class="mosaic-item">
                   <a class="tile" href="assets/rag/speaker.webp">
@@ -941,6 +986,21 @@
                     Le pipeline identifie le format de la vidéo pour adapter son
                     traitement.
                   </figcaption>
+                </figure>
+                <figure class="mosaic-item">
+                  <a
+                    class="tile"
+                    href="assets/rag/screenshot_pipeline_reponse.webp"
+                  >
+                    <img
+                      src="assets/rag/thumbs/screenshot_pipeline_reponse.webp"
+                      width="800"
+                      height="593"
+                      loading="lazy"
+                      alt="Graphe complet du pipeline de réponse RAG, avec le parcours de la question éclairé"
+                    />
+                  </a>
+                  <figcaption>De la question à la réponse.</figcaption>
                 </figure>
                 <figure class="mosaic-item">
                   <a
@@ -1047,22 +1107,6 @@
                   </figcaption>
                 </figure>
                 <figure class="mosaic-item">
-                  <a class="tile" href="assets/rag/langsmith_studio_graph.webp">
-                    <img
-                      src="assets/rag/thumbs/langsmith_studio_graph.webp"
-                      width="480"
-                      height="354"
-                      loading="lazy"
-                      alt="Graphe LangGraph du pipeline de réponse dans LangSmith Studio, avec le sous-graphe de recherche déplié"
-                    />
-                  </a>
-                  <figcaption>
-                    Le graphe LangGraph complet dans LangSmith Studio : la
-                    recherche (sous-graphe orchestrate), puis la génération, la
-                    finalisation et l'enregistrement.
-                  </figcaption>
-                </figure>
-                <figure class="mosaic-item">
                   <a class="tile" href="assets/rag/llm_reponse_output.webp">
                     <img
                       src="assets/rag/thumbs/llm_reponse_output.webp"
@@ -1166,21 +1210,6 @@
                   </figcaption>
                 </figure>
                 <figure class="mosaic-item">
-                  <a class="tile" href="assets/rag/vm_scaleway.webp">
-                    <img
-                      src="assets/rag/thumbs/vm_scaleway.webp"
-                      width="480"
-                      height="161"
-                      loading="lazy"
-                      alt="Machine virtuelle GPU Scaleway utilisée pour traiter les vidéos"
-                    />
-                  </a>
-                  <figcaption>
-                    La VM GPU Scaleway attend un job avant d’être allumée pour
-                    traiter les nouvelles vidéos.
-                  </figcaption>
-                </figure>
-                <figure class="mosaic-item">
                   <a class="tile" href="assets/rag/table_stats.webp">
                     <img
                       src="assets/rag/thumbs/table_stats.webp"
@@ -1195,44 +1224,6 @@
                   </figcaption>
                 </figure>
                 <figure class="mosaic-item">
-                  <a class="tile" href="assets/rag/gpu_dispo.webp">
-                    <img
-                      src="assets/rag/thumbs/gpu_dispo.webp"
-                      width="480"
-                      height="300"
-                      loading="lazy"
-                      alt="Résultat du contrôle de disponibilité des GPU Scaleway"
-                    />
-                  </a>
-                  <figcaption>
-                    Exemple de résultat du contrôle de disponibilité des GPU.
-                  </figcaption>
-                </figure>
-                <figure class="mosaic-item">
-                  <a class="tile" href="assets/rag/keyword1.webp">
-                    <img
-                      src="assets/rag/thumbs/keyword1.webp"
-                      width="480"
-                      height="269"
-                      loading="lazy"
-                      alt="Premier screenshot d’un mot-clé détecté par OCR"
-                    />
-                  </a>
-                  <figcaption>Exemple d’images envoyées à GPT.</figcaption>
-                </figure>
-                <figure class="mosaic-item">
-                  <a class="tile" href="assets/rag/keyword2.webp">
-                    <img
-                      src="assets/rag/thumbs/keyword2.webp"
-                      width="480"
-                      height="269"
-                      loading="lazy"
-                      alt="Second screenshot d’un mot-clé détecté par OCR"
-                    />
-                  </a>
-                  <figcaption>Exemple d’images envoyées à GPT.</figcaption>
-                </figure>
-                <figure class="mosaic-item">
                   <a class="tile" href="assets/rag/doublon.webp">
                     <img
                       src="assets/rag/thumbs/doublon.webp"
@@ -1244,34 +1235,6 @@
                   </a>
                   <figcaption>
                     Exemple de rapprochement proposé par l’outil.
-                  </figcaption>
-                </figure>
-                <figure class="mosaic-item">
-                  <a class="tile" href="assets/rag/02_11.webp">
-                    <img
-                      src="assets/rag/thumbs/02_11.webp"
-                      width="480"
-                      height="270"
-                      loading="lazy"
-                      alt="Premier exemple de texte détecté dans une vidéo"
-                    />
-                  </a>
-                  <figcaption>
-                    Premier exemple de texte détecté dans une vidéo.
-                  </figcaption>
-                </figure>
-                <figure class="mosaic-item">
-                  <a class="tile" href="assets/rag/02_11_500.webp">
-                    <img
-                      src="assets/rag/thumbs/02_11_500.webp"
-                      width="480"
-                      height="270"
-                      loading="lazy"
-                      alt="Deuxième exemple de texte détecté dans une vidéo"
-                    />
-                  </a>
-                  <figcaption>
-                    Deuxième exemple de texte détecté dans une vidéo.
                   </figcaption>
                 </figure>
                 <figure class="mosaic-item">
@@ -1299,9 +1262,7 @@
                     />
                   </a>
                   <figcaption>
-                    Interface de test des payloads envoyés par les fournisseurs
-                    LLM. Ici il est demandé de répondre en texte brut,
-                    contrairement au json_schema dans le RAG.
+                    Test des payloads par fournisseur LLM, ici en texte brut.
                   </figcaption>
                 </figure>
                 <figure class="mosaic-item">
@@ -1350,8 +1311,14 @@
                 données Spider (SQLite).
               </p>
 
+              <ul class="stack" aria-label="Technologies">
+                <li>LoRA</li>
+                <li><img src="assets/logos/qwen.svg" alt="" />Qwen 3.5</li>
+                <li>Spider</li>
+                <li><img src="assets/logos/sqlite.svg" alt="" />SQLite</li>
+              </ul>
+
               <aside class="case-study" aria-label="Projet en bref">
-                <p class="case-study-title">En bref</p>
                 <dl>
                   <div>
                     <dt>Intention</dt>
@@ -1492,14 +1459,6 @@
                 </div>
               </figure>
 
-              <ul class="tags" aria-label="Technologies">
-                <li>LoRA</li>
-                <li>Qwen 3.5</li>
-                <li>Spider</li>
-                <li>SQLite</li>
-                <li>Python</li>
-              </ul>
-
               <div class="actions">
                 <a
                   class="button button-accent"
@@ -1629,8 +1588,16 @@
                 >.
               </p>
 
+              <ul class="stack" aria-label="Technologies">
+                <li><img src="assets/logos/langgraph.svg" alt="" />LangGraph</li>
+                <li><img src="assets/logos/mistral.svg" alt="" />Mistral API</li>
+                <li><img src="assets/logos/postgresql.svg" alt="" />PostgreSQL</li>
+                <li><img src="assets/logos/mcp.svg" alt="" />MCP</li>
+                <li><img src="assets/logos/docker.svg" alt="" />Docker</li>
+                <li><img src="assets/logos/githubactions.svg" alt="" />GitHub Actions</li>
+              </ul>
+
               <aside class="case-study" aria-label="Projet en bref">
-                <p class="case-study-title">En bref</p>
                 <dl>
                   <div>
                     <dt>Intention</dt>
@@ -1737,16 +1704,6 @@
                   <strong>MCP.</strong> Les mêmes outils sont exposés à d'autres
                   agents, avec les mêmes règles et l'accord de la personne.
                 </li>
-              </ul>
-
-              <ul class="tags" aria-label="Technologies">
-                <li>LangGraph</li>
-                <li>Mistral API</li>
-                <li>PostgreSQL</li>
-                <li>MCP</li>
-                <li>Docker</li>
-                <li>GitHub Actions</li>
-                <li>Python</li>
               </ul>
 
               <div class="actions">
@@ -1886,6 +1843,14 @@
                 >.
               </p>
 
+              <ul class="stack" aria-label="Technologies">
+                <li><img src="assets/logos/mistral.svg" alt="" />Mistral</li>
+                <li>PostgreSQL</li>
+                <li>SQLGlot</li>
+                <li><img src="assets/logos/matplotlib.svg" alt="" />Matplotlib</li>
+                <li>ReportLab</li>
+              </ul>
+
               <ul class="details">
                 <li>
                   <strong>Analyse en lecture seule.</strong> L’agent choisit les
@@ -1909,17 +1874,6 @@
                   <code>master</code> déclenche la mise à jour du Studio public
                   et de l’image Docker de l’agent privé sur Contabo.
                 </li>
-              </ul>
-
-              <ul class="tags" aria-label="Technologies">
-                <li>Python</li>
-                <li>OpenAI</li>
-                <li>Mistral</li>
-                <li>PostgreSQL</li>
-                <li>SQLGlot</li>
-                <li>Matplotlib</li>
-                <li>ReportLab</li>
-                <li>Docker</li>
               </ul>
 
               <div class="actions">
@@ -2021,8 +1975,15 @@
                 Google Sheet.
               </p>
 
+              <ul class="stack" aria-label="Technologies">
+                <li>Agents LLM</li>
+                <li><img src="assets/logos/mistral.svg" alt="" />Mistral (API Batch)</li>
+                <li><img src="assets/logos/playwright.svg" alt="" />Playwright</li>
+                <li><img src="assets/logos/googlesheets.svg" alt="" />Google Sheets</li>
+                <li>IMAP</li>
+              </ul>
+
               <aside class="case-study" aria-label="Projet en bref">
-                <p class="case-study-title">En bref</p>
                 <dl>
                   <div>
                     <dt>Intention</dt>
@@ -2093,15 +2054,6 @@
                   formulaires intégrés, une action à la fois, guidé par un
                   journal tenu par Python et une page relue une fois stable.
                 </li>
-              </ul>
-
-              <ul class="tags" aria-label="Technologies">
-                <li>Agents LLM</li>
-                <li>Mistral (API Batch)</li>
-                <li>Playwright</li>
-                <li>Google Sheets</li>
-                <li>IMAP</li>
-                <li>Python</li>
               </ul>
 
               <div class="actions">
@@ -2231,8 +2183,13 @@
                 <span class="highlight">m'envoyer un message</span>.
               </p>
 
+              <ul class="stack" aria-label="Technologies">
+                <li><img src="assets/logos/mcp.svg" alt="" />MCP</li>
+                <li>JSON-RPC</li>
+                <li><img src="assets/logos/caddy.svg" alt="" />Caddy</li>
+              </ul>
+
               <aside class="case-study" aria-label="Projet en bref">
-                <p class="case-study-title">En bref</p>
                 <dl>
                   <div>
                     <dt>Intention</dt>
@@ -2267,12 +2224,6 @@
                   SHA-256), 5 envois/minute et 50/24 h, destinataires fixes,
                   aucun message dans les journaux.
                 </li>
-              </ul>
-
-              <ul class="tags" aria-label="Technologies">
-                <li>MCP</li>
-                <li>JSON-RPC</li>
-                <li>Caddy</li>
               </ul>
 
               <div class="actions">
